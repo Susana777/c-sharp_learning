@@ -1,19 +1,20 @@
-﻿for(int i = 1; i <= 100; i++)
+﻿Console.Write("Ingresa una palabra o frase para saber si es palindromo: ");
+
+string entrada = Console.ReadLine() ?? "";
+
+string textoLimpio = entrada.Replace(" ", "").ToLower();
+
+char[] caracteres = textoLimpio.ToCharArray();
+
+Array.Reverse(caracteres);
+
+string textoInvertido = new string(caracteres);
+
+if(textoInvertido == textoLimpio)
 {
-    if(i % 3 == 0 && i % 5 == 0)
-    {
-        Console.WriteLine("FizzBuzz");
-    }
-    else if(i % 3 == 0)
-    {
-        Console.WriteLine("Fizz");
-    }
-    else if(i % 5 == 0)
-    {
-        Console.WriteLine("Buzz");
-    }
-    else
-    {
-        Console.WriteLine(i);
-    }
+    Console.WriteLine("Si es palindromo");
+}
+else
+{
+    Console.WriteLine("No es palindromo");
 }
