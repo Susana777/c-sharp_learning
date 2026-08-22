@@ -1,19 +1,24 @@
-﻿for(int i = 1; i <= 100; i++)
+﻿using System.Collections;
+using System.Threading.Tasks.Dataflow;
+
+Console.Write("Escribe una palabra o frase para contar sus vocales: ");
+
+string frase = Console.ReadLine()?.ToLower() ?? "";
+
+int contador = 0;
+
+foreach (char letra in frase) //es un for que recorre colecciones, string es una coleccion de caracteres
 {
-    if(i % 3 == 0 && i % 5 == 0)
+    switch(letra)
     {
-        Console.WriteLine("FizzBuzz");
-    }
-    else if(i % 3 == 0)
-    {
-        Console.WriteLine("Fizz");
-    }
-    else if(i % 5 == 0)
-    {
-        Console.WriteLine("Buzz");
-    }
-    else
-    {
-        Console.WriteLine(i);
+        case 'a':
+        case 'e':
+        case 'i':
+        case 'o':
+        case 'u':
+            contador++;
+            break;
     }
 }
+
+Console.WriteLine($"La frase tiene {contador} vocales");
