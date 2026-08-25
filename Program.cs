@@ -1,19 +1,33 @@
-﻿for(int i = 1; i <= 100; i++)
+﻿Console.WriteLine("Ingresa las calificaciones una por una, escribe 'end' para terminar");
+
+List<double> calificaciones = new List<double>();
+
+while (true)
 {
-    if(i % 3 == 0 && i % 5 == 0)
+    Console.Write("Calificacion (o 'end'): ");
+    string entrada = Console.ReadLine()?.ToLower() ?? "";
+
+    if (entrada == "end")
     {
-        Console.WriteLine("FizzBuzz");
+        break;
     }
-    else if(i % 3 == 0)
+    if (double.TryParse(entrada, out double calificacion)) //convertir texto a decimal
     {
-        Console.WriteLine("Fizz");
-    }
-    else if(i % 5 == 0)
-    {
-        Console.WriteLine("Buzz");
+        calificaciones.Add(calificacion);
     }
     else
     {
-        Console.WriteLine(i);
+        Console.WriteLine("Ingresa un numero valido");
     }
+}
+
+if (calificaciones.Count > 0)
+{
+    double promedio = calificaciones.Average();
+
+    Console.WriteLine($"El promedio es: {promedio:F2}"); //:F2 para mostrar solo 2 decimales
+}
+else
+{
+    Console.WriteLine("No se ingreso ninguna calificacion");
 }
